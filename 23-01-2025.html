@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>JS Logic Programs</title>
+
+<style>
+  body{
+    font-family: Arial, sans-serif;
+    background:#f4f6f8;
+    padding:20px;
+  }
+  h1{
+    text-align:center;
+    margin-bottom:30px;
+  }
+  .box{
+    background:#fff;
+    padding:15px;
+    margin-bottom:15px;
+    border-radius:8px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+  }
+  input{
+    padding:8px;
+    margin:5px 0;
+    width:200px;
+  }
+  button{
+    padding:8px 15px;
+    background:#2f6bff;
+    color:#fff;
+    border:none;
+    cursor:pointer;
+    border-radius:5px;
+  }
+  p{
+    margin-top:10px;
+    font-weight:bold;
+    color:#333;
+  }
+</style>
+</head>
+
+<body>
+
+<!-- <h1>JavaScript Logic Programs (1–10)</h1> -->
+
+<!-- 1 -->
+<div class="box">
+  <h3>1. Even or Odd</h3>
+  <input type="number" id="evenOdd">
+  <button onclick="checkEvenOdd()">Check</button>
+  <p id="evenOddResult"></p>
+</div>
+
+<!-- 2 -->
+<div class="box">
+  <h3>2. Greater of Two Numbers</h3>
+  <input type="number" id="num1">
+  <input type="number" id="num2">
+  <button onclick="greater()">Check</button>
+  <p id="greaterResult"></p>
+</div>
+
+<!-- 3 -->
+<div class="box">
+  <h3>3. Highest of Three Marks</h3>
+  <input type="number" id="m1">
+  <input type="number" id="m2">
+  <input type="number" id="m3">
+  <button onclick="highestMark()">Check</button>
+  <p id="highestResult"></p>
+</div>
+
+<!-- 4 -->
+<div class="box">
+  <h3>4. Positive / Negative / Zero</h3>
+  <input type="number" id="posNeg">
+  <button onclick="checkSign()">Check</button>
+  <p id="signResult"></p>
+</div>
+
+<!-- 5 -->
+<div class="box">
+  <h3>5. Sum from 1 to N</h3>
+  <input type="number" id="sumN">
+  <button onclick="sumToN()">Calculate</button>
+  <p id="sumResult"></p>
+</div>
+
+<!-- 6 -->
+<div class="box">
+  <h3>6. Reverse a Number</h3>
+  <input type="number" id="reverseNum">
+  <button onclick="reverseNumber()">Reverse</button>
+  <p id="reverseNumResult"></p>
+</div>
+
+<!-- 7 -->
+<div class="box">
+  <h3>7. Reverse a Word</h3>
+  <input type="text" id="reverseWord">
+  <button onclick="reverseString()">Reverse</button>
+  <p id="reverseWordResult"></p>
+</div>
+
+<!-- 8 -->
+<div class="box">
+  <h3>8. Palindrome Check</h3>
+  <input type="text" id="palindrome">
+  <button onclick="checkPalindrome()">Check</button>
+  <p id="palindromeResult"></p>
+</div>
+
+<!-- 9 -->
+<div class="box">
+  <h3>9. Vowel Count</h3>
+  <input type="text" id="vowelText">
+  <button onclick="countVowels()">Count</button>
+  <p id="vowelResult"></p>
+</div>
+
+<!-- 10 -->
+<div class="box">
+  <h3>10. Factorial</h3>
+  <input type="number" id="factorial">
+  <button onclick="factorialCalc()">Calculate</button>
+  <p id="factorialResult"></p>
+</div>
+
+<!-- 11 -->
+<div class="box">
+  <h3>11. Fibonacci Series</h3>
+  <input type="number" id="fibN" placeholder="Enter N">
+  <button onclick="fibonacci()">Show</button>
+  <p id="fibResult"></p>
+</div>
+
+<!-- 12 -->
+<div class="box">
+  <h3>12. Prime Number Check</h3>
+  <input type="number" id="primeNum">
+  <button onclick="checkPrime()">Check</button>
+  <p id="primeResult"></p>
+</div>
+
+<!-- 13 -->
+<div class="box">
+  <h3>13. Digit Count</h3>
+  <input type="number" id="digitCount">
+  <button onclick="countDigits()">Count</button>
+  <p id="digitResult"></p>
+</div>
+
+<!-- 14 -->
+<div class="box">
+  <h3>14. Sum of Digits</h3>
+  <input type="number" id="sumDigits">
+  <button onclick="sumOfDigits()">Calculate</button>
+  <p id="sumDigitResult"></p>
+</div>
+
+<!-- 15 -->
+<div class="box">
+  <h3>15. Celsius to Fahrenheit</h3>
+  <input type="number" id="celsius" placeholder="Celsius">
+  <button onclick="convertTemp()">Convert</button>
+  <p id="tempResult"></p>
+</div>
+
+<!-- 16 -->
+<div class="box">
+  <h3>16. Average of Array</h3>
+  <input type="text" id="avgArray" placeholder="10,20,30">
+  <button onclick="average()">Calculate</button>
+  <p id="avgResult"></p>
+</div>
+
+<!-- 17 -->
+<div class="box">
+  <h3>17. Highest Value in Array</h3>
+  <input type="text" id="highArray" placeholder="5,8,12">
+  <button onclick="highest()">Find</button>
+  <p id="highResult"></p>
+</div>
+
+<!-- 18 -->
+<div class="box">
+  <h3>18. Lowest Value in Array</h3>
+  <input type="text" id="lowArray" placeholder="5,8,12">
+  <button onclick="lowest()">Find</button>
+  <p id="lowResult"></p>
+</div>
+
+<!-- 19 -->
+<div class="box">
+  <h3>19. Count Even Numbers in Array</h3>
+  <input type="text" id="evenArray" placeholder="1,2,3,4">
+  <button onclick="countEven()">Count</button>
+  <p id="evenResult"></p>
+</div>
+
+<!-- 20 -->
+<div class="box">
+  <h3>20. Remove Duplicate Values</h3>
+  <input type="text" id="dupArray" placeholder="1,2,2,3,4,4">
+  <button onclick="removeDuplicates()">Remove</button>
+  <p id="dupResult"></p>
+</div>
+<!-- 21 -->
+<div class="box">
+  <h3>21. Leap Year Check</h3>
+  <input type="number" id="leapYear">
+  <button onclick="checkLeap()">Check</button>
+  <p id="leapResult"></p>
+</div>
+
+<!-- 22 -->
+<div class="box">
+  <h3>22. Ascending Order</h3>
+  <input type="text" id="ascArray" placeholder="3,1,4,2">
+  <button onclick="ascending()">Sort</button>
+  <p id="ascResult"></p>
+</div>
+
+<!-- 23 -->
+<div class="box">
+  <h3>23. Swap Without Extra Variable</h3>
+  <input type="number" id="swapA" placeholder="A">
+  <input type="number" id="swapB" placeholder="B">
+  <button onclick="swap()">Swap</button>
+  <p id="swapResult"></p>
+</div>
+
+<!-- 24 -->
+<div class="box">
+  <h3>24. String Length (No length)</h3>
+  <input type="text" id="stringLen">
+  <button onclick="stringLength()">Find</button>
+  <p id="stringLenResult"></p>
+</div>
+
+<!-- 25 -->
+<div class="box">
+  <h3>25. Word Count</h3>
+  <input type="text" id="sentence">
+  <button onclick="wordCount()">Count</button>
+  <p id="wordResult"></p>
+</div>
+
+<!-- 26 -->
+<div class="box">
+  <h3>26. Anagram Check</h3>
+  <input type="text" id="ana1" placeholder="listen">
+  <input type="text" id="ana2" placeholder="silent">
+  <button onclick="anagram()">Check</button>
+  <p id="anaResult"></p>
+</div>
+
+<!-- 27 -->
+<div class="box">
+  <h3>27. Second Largest Number</h3>
+  <input type="text" id="secondLarge" placeholder="10,20,30,40">
+  <button onclick="secondLargest()">Find</button>
+  <p id="secondResult"></p>
+</div>
+
+<!-- 28 -->
+<div class="box">
+  <h3>28. Merge Arrays Without Duplicates</h3>
+  <input type="text" id="arr1" placeholder="1,2,3">
+  <input type="text" id="arr2" placeholder="3,4,5">
+  <button onclick="mergeArrays()">Merge</button>
+  <p id="mergeResult"></p>
+</div>
+
+<!-- 29 -->
+<div class="box">
+  <h3>29. Count Each Value</h3>
+  <input type="text" id="countValues" placeholder="a,b,a,c,b">
+  <button onclick="countEach()">Count</button>
+  <p id="countResult"></p>
+</div>
+
+<!-- 30 -->
+<div class="box">
+  <h3>30. First Non-Repeating Character</h3>
+  <input type="text" id="nonRepeat" placeholder="swiss">
+  <button onclick="firstUnique()">Find</button>
+  <p id="nonRepeatResult"></p>
+</div>
+<!-- 31 -->
+<div class="box">
+  <h3>31. Flatten Nested Array (One Level)</h3>
+  <input type="text" id="flatArr" placeholder="1,[2,3],4">
+  <button onclick="flatten()">Flatten</button>
+  <p id="flatResult"></p>
+</div>
+
+<!-- 32 -->
+<div class="box">
+  <h3>32. Truthy Values</h3>
+  <input type="text" id="truthyArr" placeholder="0,1,false,true,,hello">
+  <button onclick="truthy()">Show</button>
+  <p id="truthyResult"></p>
+</div>
+
+<!-- 33 -->
+<div class="box">
+  <h3>33. Common Values in Two Arrays</h3>
+  <input type="text" id="common1" placeholder="1,2,3,4">
+  <input type="text" id="common2" placeholder="3,4,5">
+  <button onclick="commonValues()">Find</button>
+  <p id="commonResult"></p>
+</div>
+
+<!-- 34 -->
+<div class="box">
+  <h3>34. Rotate Array by K</h3>
+  <input type="text" id="rotateArr" placeholder="1,2,3,4,5">
+  <input type="number" id="rotateK" placeholder="K">
+  <button onclick="rotate()">Rotate</button>
+  <p id="rotateResult"></p>
+</div>
+
+<!-- 35 -->
+<div class="box">
+  <h3>35. Longest Word in Sentence</h3>
+  <input type="text" id="longestWord">
+  <button onclick="longest()">Find</button>
+  <p id="longestResult"></p>
+</div>
+
+<!-- 36 -->
+<div class="box">
+  <h3>36. Title Case Sentence</h3>
+  <input type="text" id="titleCase">
+  <button onclick="title()">Convert</button>
+  <p id="titleResult"></p>
+</div>
+
+<!-- 37 -->
+<div class="box">
+  <h3>37. All Characters Unique?</h3>
+  <input type="text" id="uniqueChar">
+  <button onclick="unique()">Check</button>
+  <p id="uniqueResult"></p>
+</div>
+
+<!-- 38 -->
+<div class="box">
+  <h3>38. Group Values by Type</h3>
+  <input type="text" id="groupType" placeholder="1,a,true,2,false">
+  <button onclick="group()">Group</button>
+  <p id="groupResult"></p>
+</div>
+
+<!-- 39 -->
+<div class="box">
+  <h3>39. Missing Number in Sequence</h3>
+  <input type="text" id="missingNum" placeholder="1,2,3,5">
+  <button onclick="missing()">Find</button>
+  <p id="missingResult"></p>
+</div>
+
+<!-- 40 -->
+<div class="box">
+  <h3>40. Character Frequency</h3>
+  <input type="text" id="charFreq">
+  <button onclick="frequency()">Show</button>
+  <p id="freqResult"></p>
+</div>
+
+<!-- 41 -->
+<div class="box">
+  <h3>41. Words to Uppercase</h3>
+  <input type="text" id="upperWords" placeholder="apple,banana,orange">
+  <button onclick="toUpper()">Convert</button>
+  <p id="upperResult"></p>
+</div>
+
+<!-- 42 -->
+<div class="box">
+  <h3>42. Check if Array is Sorted</h3>
+  <input type="text" id="sortedArr" placeholder="1,2,3,4">
+  <button onclick="isSorted()">Check</button>
+  <p id="sortedResult"></p>
+</div>
+
+<!-- 43 -->
+<div class="box">
+  <h3>43. Split Array into Chunks</h3>
+  <input type="text" id="chunkArr" placeholder="1,2,3,4,5,6">
+  <input type="number" id="chunkSize" placeholder="Size">
+  <button onclick="chunk()">Split</button>
+  <p id="chunkResult"></p>
+</div>
+
+<!-- 44 -->
+<div class="box">
+  <h3>44. Remove Value from Array</h3>
+  <input type="text" id="removeArr" placeholder="1,2,3,4">
+  <input type="text" id="removeVal" placeholder="Value">
+  <button onclick="removeValue()">Remove</button>
+  <p id="removeResult"></p>
+</div>
+
+<!-- 45 -->
+<div class="box">
+  <h3>45. Common Elements from Multiple Arrays</h3>
+  <input type="text" id="multi1" placeholder="1,2,3">
+  <input type="text" id="multi2" placeholder="2,3,4">
+  <input type="text" id="multi3" placeholder="3,2,5">
+  <button onclick="commonAll()">Find</button>
+  <p id="commonAllResult"></p>
+</div>
+
+<!-- 46 -->
+<div class="box">
+  <h3>46. Random Number in Range</h3>
+  <input type="number" id="minVal" placeholder="Min">
+  <input type="number" id="maxVal" placeholder="Max">
+  <button onclick="randomNum()">Generate</button>
+  <p id="randomResult"></p>
+</div>
+
+<!-- 47 -->
+<div class="box">
+  <h3>47. Email Validation (Logic Only)</h3>
+  <input type="text" id="emailVal">
+  <button onclick="validateEmail()">Check</button>
+  <p id="emailResult"></p>
+</div>
+
+<!-- 48 -->
+<div class="box">
+  <h3>48. Total & Average of Marks</h3>
+  <input type="text" id="marksArr" placeholder="80,70,90">
+  <button onclick="marks()">Calculate</button>
+  <p id="marksResult"></p>
+</div>
+
+<!-- 49 -->
+<div class="box">
+  <h3>49. Sort Objects by Property</h3>
+  <input type="text" id="objArr" placeholder='[{"name":"A","age":22},{"name":"B","age":18}]'>
+  <input type="text" id="sortProp" placeholder="age">
+  <button onclick="sortObj()">Sort</button>
+  <p id="sortResult"></p>
+</div>
+
+<!-- 50 -->
+<div class="box">
+  <h3>50. Copy Array (No Reference)</h3>
+  <input type="text" id="copyArr" placeholder="1,2,3">
+  <button onclick="copyArray()">Copy</button>
+  <p id="copyResult"></p>
+</div>
+
+<script>
+  function checkEvenOdd(){
+    let n = document.getElementById("evenOdd").value;
+    document.getElementById("evenOddResult").innerText =
+      n % 2 === 0 ? "Even" : "Odd";
+  }
+
+  function greater(){
+    let a = +num1.value, b = +num2.value;
+    greaterResult.innerText = a > b ? a + " is greater" : b + " is greater";
+  }
+
+  function highestMark(){
+    highestResult.innerText = Math.max(m1.value, m2.value, m3.value);
+  }
+
+  function checkSign(){
+    let n = posNeg.value;
+    signResult.innerText =
+      n > 0 ? "Positive" : n < 0 ? "Negative" : "Zero";
+  }
+
+  function sumToN(){
+    let n = sumN.value, sum = 0;
+    for(let i=1;i<=n;i++) sum+=i;
+    sumResult.innerText = sum;
+  }
+
+  function reverseNumber(){
+    let n = reverseNum.value;
+    reverseNumResult.innerText = n.split('').reverse().join('');
+  }
+
+  function reverseString(){
+    reverseWordResult.innerText =
+      reverseWord.value.split('').reverse().join('');
+  }
+
+  function checkPalindrome(){
+    let s = palindrome.value;
+    palindromeResult.innerText =
+      s === s.split('').reverse().join('') ? "Palindrome" : "Not Palindrome";
+  }
+
+  function countVowels(){
+    let s = vowelText.value.toLowerCase();
+    let count = 0;
+    for(let ch of s){
+      if("aeiou".includes(ch)) count++;
+    }
+    vowelResult.innerText = count;
+  }
+
+  function factorialCalc(){
+    let n = factorial.value, fact = 1;
+    for(let i=1;i<=n;i++) fact*=i;
+    factorialResult.innerText = fact;
+  }
+   function fibonacci(){
+    let n = fibN.value;
+    let a = 0, b = 1, result = "";
+    for(let i=1;i<=n;i++){
+      result += a + " ";
+      [a,b] = [b,a+b];
+    }
+    fibResult.innerText = result;
+  }
+
+  function checkPrime(){
+    let n = primeNum.value;
+    let prime = n > 1;
+    for(let i=2;i<=Math.sqrt(n);i++){
+      if(n % i === 0){ prime = false; break; }
+    }
+    primeResult.innerText = prime ? "Prime" : "Not Prime";
+  }
+
+  function countDigits(){
+    digitResult.innerText = digitCount.value.length;
+  }
+
+  function sumOfDigits(){
+    let n = sumDigits.value;
+    let sum = 0;
+    for(let ch of n) sum += Number(ch);
+    sumDigitResult.innerText = sum;
+  }
+
+  function convertTemp(){
+    let c = celsius.value;
+    tempResult.innerText = (c * 9/5) + 32 + " °F";
+  }
+
+  function average(){
+    let arr = avgArray.value.split(",").map(Number);
+    let sum = arr.reduce((a,b)=>a+b,0);
+    avgResult.innerText = sum / arr.length;
+  }
+
+  function highest(){
+    let arr = highArray.value.split(",").map(Number);
+    highResult.innerText = Math.max(...arr);
+  }
+
+  function lowest(){
+    let arr = lowArray.value.split(",").map(Number);
+    lowResult.innerText = Math.min(...arr);
+  }
+
+  function countEven(){
+    let arr = evenArray.value.split(",").map(Number);
+    evenResult.innerText = arr.filter(n => n % 2 === 0).length;
+  }
+
+  function removeDuplicates(){
+    let arr = dupArray.value.split(",").map(Number);
+    dupResult.innerText = [...new Set(arr)].join(", ");
+  }
+  function checkLeap(){
+    let y = leapYear.value;
+    leapResult.innerText =
+      (y % 4 === 0 && y % 100 !== 0) || (y % 400 === 0)
+      ? "Leap Year" : "Not a Leap Year";
+  }
+
+  function ascending(){
+    let arr = ascArray.value.split(",").map(Number);
+    ascResult.innerText = arr.sort((a,b)=>a-b).join(", ");
+  }
+
+  function swap(){
+    let a = Number(swapA.value);
+    let b = Number(swapB.value);
+    a = a + b;
+    b = a - b;
+    a = a - b;
+    swapResult.innerText = `A = ${a}, B = ${b}`;
+  }
+
+  function stringLength(){
+    let str = stringLen.value;
+    let count = 0;
+    for(let ch of str) count++;
+    stringLenResult.innerText = count;
+  }
+
+  function wordCount(){
+    let words = sentence.value.trim().split(/\s+/);
+    wordResult.innerText = words[0] === "" ? 0 : words.length;
+  }
+
+  function anagram(){
+    let s1 = ana1.value.split("").sort().join("");
+    let s2 = ana2.value.split("").sort().join("");
+    anaResult.innerText = s1 === s2 ? "Anagram" : "Not Anagram";
+  }
+
+  function secondLargest(){
+    let arr = [...new Set(secondLarge.value.split(",").map(Number))];
+    arr.sort((a,b)=>b-a);
+    secondResult.innerText = arr[1];
+  }
+
+  function mergeArrays(){
+    let a1 = arr1.value.split(",").map(Number);
+    let a2 = arr2.value.split(",").map(Number);
+    mergeResult.innerText = [...new Set([...a1, ...a2])].join(", ");
+  }
+
+  function countEach(){
+    let arr = countValues.value.split(",");
+    let obj = {};
+    arr.forEach(v => obj[v] = (obj[v] || 0) + 1);
+    countResult.innerText = JSON.stringify(obj);
+  }
+
+  function firstUnique(){
+    let str = nonRepeat.value;
+    for(let ch of str){
+      if(str.indexOf(ch) === str.lastIndexOf(ch)){
+        nonRepeatResult.innerText = ch;
+        return;
+      }
+    }
+    nonRepeatResult.innerText = "No unique character";
+  }
+   function flatten(){
+    let arr = eval("[" + flatArr.value + "]");
+    flatResult.innerText = arr.flat(1);
+  }
+
+  function truthy(){
+    let arr = truthyArr.value.split(",");
+    truthyResult.innerText = arr.filter(Boolean);
+  }
+
+  function commonValues(){
+    let a = common1.value.split(",").map(Number);
+    let b = common2.value.split(",").map(Number);
+    commonResult.innerText = [...new Set(a.filter(x => b.includes(x)))];
+  }
+
+  function rotate(){
+    let arr = rotateArr.value.split(",").map(Number);
+    let k = rotateK.value % arr.length;
+    rotateResult.innerText =
+      [...arr.slice(k), ...arr.slice(0,k)];
+  }
+
+  function longest(){
+    let words = longestWord.value.split(" ");
+    let long = "";
+    words.forEach(w => { if(w.length > long.length) long = w; });
+    longestResult.innerText = long;
+  }
+
+  function title(){
+    titleResult.innerText = titleCase.value
+      .toLowerCase()
+      .split(" ")
+      .map(w => w.charAt(0).toUpperCase() + w.slice(1))
+      .join(" ");
+  }
+
+  function unique(){
+    let s = uniqueChar.value;
+    uniqueResult.innerText =
+      new Set(s).size === s.length ? "Unique" : "Not Unique";
+  }
+
+  function group(){
+    let arr = groupType.value.split(",");
+    let result = {};
+    arr.forEach(v => {
+      let type = isNaN(v) ? (v === "true" || v === "false" ? "boolean" : "string") : "number";
+      result[type] = result[type] || [];
+      result[type].push(v);
+    });
+    groupResult.innerText = JSON.stringify(result);
+  }
+
+  function missing(){
+    let arr = missingNum.value.split(",").map(Number);
+    let n = arr.length + 1;
+    let expected = n * (n + 1) / 2;
+    let actual = arr.reduce((a,b)=>a+b,0);
+    missingResult.innerText = expected - actual;
+  }
+
+  function frequency(){
+    let s = charFreq.value;
+    let obj = {};
+    for(let ch of s){
+      obj[ch] = (obj[ch] || 0) + 1;
+    }
+    freqResult.innerText = JSON.stringify(obj);
+  }
+   function toUpper(){
+    upperResult.innerText =
+      upperWords.value.split(",").map(w => w.toUpperCase());
+  }
+
+  function isSorted(){
+    let arr = sortedArr.value.split(",").map(Number);
+    let sorted = [...arr].sort((a,b)=>a-b);
+    sortedResult.innerText =
+      JSON.stringify(arr) === JSON.stringify(sorted)
+      ? "Already Sorted" : "Not Sorted";
+  }
+
+  function chunk(){
+    let arr = chunkArr.value.split(",").map(Number);
+    let size = Number(chunkSize.value);
+    let result = [];
+    for(let i=0;i<arr.length;i+=size){
+      result.push(arr.slice(i,i+size));
+    }
+    chunkResult.innerText = JSON.stringify(result);
+  }
+
+  function removeValue(){
+    let arr = removeArr.value.split(",");
+    let val = removeVal.value;
+    removeResult.innerText = arr.filter(x => x !== val);
+  }
+
+  function commonAll(){
+    let a = multi1.value.split(",");
+    let b = multi2.value.split(",");
+    let c = multi3.value.split(",");
+    commonAllResult.innerText =
+      a.filter(x => b.includes(x) && c.includes(x));
+  }
+
+  function randomNum(){
+    let min = Number(minVal.value);
+    let max = Number(maxVal.value);
+    randomResult.innerText =
+      Math.floor(Math.random()*(max-min+1))+min;
+  }
+
+  function validateEmail(){
+    let email = emailVal.value;
+    emailResult.innerText =
+      email.includes("@") && email.includes(".")
+      ? "Valid Email" : "Invalid Email";
+  }
+
+  function marks(){
+    let arr = marksArr.value.split(",").map(Number);
+    let total = arr.reduce((a,b)=>a+b,0);
+    let avg = total / arr.length;
+    marksResult.innerText = `Total: ${total}, Average: ${avg}`;
+  }
+
+  function sortObj(){
+    let arr = JSON.parse(objArr.value);
+    let prop = sortProp.value;
+    arr.sort((a,b)=>a[prop]-b[prop]);
+    sortResult.innerText = JSON.stringify(arr);
+  }
+
+  function copyArray(){
+    let arr = copyArr.value.split(",");
+    let copy = [...arr];
+    copyResult.innerText = "Copied Array: " + copy;
+  }
+</script>
+
+</body>
+</html>
